@@ -1,0 +1,877 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CUSTOM PROPERTIES (iOS Dark Style)
+   ========================================================================== */
+:root {
+  --color-bg: #000000;
+  --color-secondary-bg: #1C1C1E;
+  --color-tertiary-bg: #2C2C2E;
+  --color-text: #FFFFFF;
+  --color-text-secondary: #8E8E93;
+  --color-primary: #30D158; /* iOS Neon Green */
+  --color-primary-active: #24A142;
+  --color-danger: #FF453A; /* iOS Neon Red */
+  --color-danger-active: #D1342B;
+  --color-accent: #0A84FF; /* iOS Neon Blue */
+  --color-accent-active: #0066D6;
+  
+  --glass-bg: rgba(28, 28, 30, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-header: 'Outfit', var(--font-sans);
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   RESET & GLOBAL STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100svh; /* Dynamic viewport height for iOS Safari */
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  position: fixed; /* Prevents bounce scroll in iOS Safari */
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.view.active {
+  display: flex;
+}
+
+.content-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   COMPONENTS: iOS HEADERS
+   ========================================================================== */
+.ios-header {
+  height: 64px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.header-title {
+  font-family: var(--font-header);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-secondary-bg);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-circle:active {
+  transform: scale(0.95);
+  background-color: var(--color-tertiary-bg);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-primary:active {
+  background-color: var(--color-primary-active);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-text:active {
+  opacity: 0.7;
+}
+
+.btn-primary-large {
+  width: 100%;
+  max-width: 320px;
+  height: 54px;
+  border-radius: 14px;
+  border: none;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary-large:active {
+  background-color: var(--color-accent-active);
+  transform: scale(0.98);
+}
+
+.btn-secondary-large {
+  flex: 1;
+  height: 50px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-secondary-large:active {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(0.98);
+}
+
+.btn-danger {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--color-danger);
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:active {
+  background-color: var(--color-danger-active);
+}
+
+/* ==========================================================================
+   VIEW 1: SCRIPTS LIST & MANAGER
+   ========================================================================== */
+.scripts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 8px 4px;
+}
+
+@media(min-width: 480px) {
+  .scripts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.script-card {
+  background-color: var(--color-secondary-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.script-card:active {
+  transform: scale(0.97);
+  background-color: var(--color-tertiary-bg);
+}
+
+.script-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.script-card-excerpt {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.script-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.script-card-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-card-action {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-text-secondary);
+}
+
+.empty-state svg {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   DRAWER / BOTTOM SHEET
+   ========================================================================== */
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 85%;
+  background-color: var(--color-secondary-bg);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(105%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 16px 20px 30px 20px;
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+}
+
+.drawer.open {
+  transform: translateY(0);
+}
+
+.drawer-handle {
+  width: 36px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  align-self: center;
+  margin-bottom: 16px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.drawer-header h2 {
+  font-family: var(--font-header);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  overflow: visible;
+}
+
+.ios-input {
+  width: 100%;
+  height: 48px;
+  background-color: var(--color-tertiary-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 0 16px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.ios-input:focus {
+  border-color: var(--color-accent);
+}
+
+.ios-textarea {
+  width: 100%;
+  height: 180px;
+  background-color: var(--color-tertiary-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.ios-textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.drawer-actions .btn-primary {
+  flex: 1;
+  height: 50px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 90;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.overlay.open {
+  display: block;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   VIEW 2: PROMPTER CONSOLE (Recording + Scrolling)
+   ========================================================================== */
+#view-prompter {
+  background-color: #000000;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Camera Live Feed Background */
+.camera-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  background-color: #000;
+}
+
+#camera-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror camera feed */
+  transition: opacity 0.3s;
+}
+
+/* Overlay for status and indicators */
+.camera-status-overlay {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.rec-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-danger);
+  animation: blink 1.2s infinite steps(1, start);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.recording-timer {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: rgba(0, 0, 0, 0.65);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.5px;
+}
+
+/* Prompter Text Overlays */
+.prompter-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none; /* Let clicks pass to the video/tap trigger */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.7) 100%);
+}
+
+/* Reading Guideline (Near the top where front camera sits on iPhones) */
+.eye-line-guide {
+  position: absolute;
+  top: 25%; /* Positioned high up so reader looks near front camera */
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.guide-arrow {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  opacity: 0.85;
+}
+
+.guide-arrow-left {
+  border-left: 12px solid var(--color-primary);
+  margin-left: 8px;
+}
+
+.guide-arrow-right {
+  border-right: 12px solid var(--color-primary);
+  margin-right: 8px;
+}
+
+.guide-focus-box {
+  flex: 1;
+  height: 100%;
+  margin: 0 20px;
+  border-top: 1.5px dashed rgba(48, 209, 88, 0.4);
+  border-bottom: 1.5px dashed rgba(48, 209, 88, 0.4);
+  background: linear-gradient(180deg, rgba(48, 209, 88, 0.04) 0%, rgba(48, 209, 88, 0.08) 50%, rgba(48, 209, 88, 0.04) 100%);
+  border-radius: 4px;
+}
+
+/* Scroller Viewport */
+.prompter-viewport {
+  width: 100%;
+  height: 100%;
+  overflow-y: hidden;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.prompter-scroll-content {
+  padding-top: calc(25% + 15px); /* Start text exactly at the eye line guide height */
+  padding-bottom: 70vh; /* Allow text to scroll fully past the top */
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: font-size 0.1s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Tap trigger layout for start/pause */
+.tap-trigger-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  cursor: pointer;
+}
+
+/* FLOATING CONTROLS PANEL */
+.prompter-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 20px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none; /* Let items inside capture pointer but not the wrapper */
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  pointer-events: auto; /* Active pointer events */
+}
+
+/* Settings Drawer/Panel */
+.settings-panel {
+  padding: 20px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(15px);
+  transition: max-height 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.settings-panel.open {
+  max-height: 350px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.settings-group label span {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+
+/* Inputs Range Customization */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.15);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+
+/* Toggle Switch iOS Style */
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 51px;
+  height: 31px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-switch {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255,255,255,0.15);
+  transition: .3s;
+  border-radius: 34px;
+}
+
+.slider-switch:before {
+  position: absolute;
+  content: "";
+  height: 27px;
+  width: 27px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+input:checked + .slider-switch {
+  background-color: var(--color-primary);
+}
+
+input:checked + .slider-switch:before {
+  transform: translateX(20px);
+}
+
+/* Main Control Bar Button Group */
+.control-bar {
+  height: 72px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Special Record Button */
+.btn-record-container {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: none;
+  border: 4px solid #FFFFFF;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-record-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--color-danger);
+  transition: border-radius 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.btn-record-container:active {
+  transform: scale(0.95);
+}
+
+/* Animación de Grabación Activa */
+.btn-record-container.recording {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.btn-record-container.recording .btn-record-inner {
+  border-radius: 4px;
+  transform: scale(0.6);
+  background-color: var(--color-danger);
+  animation: rec-pulsate 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes rec-pulsate {
+  0% { transform: scale(0.55); }
+  100% { transform: scale(0.7); }
+}
+
+/* Countdown Overlay */
+.countdown-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#countdown-text {
+  font-family: var(--font-header);
+  font-size: 120px;
+  font-weight: 800;
+  color: var(--color-primary);
+  animation: pop-scale 1s infinite ease-out;
+}
+
+@keyframes pop-scale {
+  0% { transform: scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  80% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   VIEW 3: VIDEO PREVIEW & EXPORT
+   ========================================================================== */
+.video-preview-wrapper {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16; /* iPhone Portrait Video Ratio */
+  background-color: #000000;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  margin-bottom: 24px;
+}
+
+#recorded-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-actions {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+.hide {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* Custom Scrollbar for Script List */
+.content-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
